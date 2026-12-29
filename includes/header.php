@@ -20,13 +20,15 @@ $script = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0a0a0a">
     <title><?= h($pageTitle ?? SITE_NAME) ?></title>
-    <link rel="stylesheet" href="/assets/style.css?v=1">
+    <link rel="stylesheet" href="/assets/style.css?v=3">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/favicon.png">
 </head>
 <body>
 
 <header class="kb-header" id="kb-header">
     <div class="kb-header-inner">
-        <a href="/index.php" class="kb-brand"><?= h(SITE_NAME) ?></a>
+        <a href="/index.php" class="kb-brand"><img src="/assets/logo.png" alt="<?= h(SITE_NAME) ?>"></a>
 
         <nav class="kb-nav">
             <a href="/index.php" class="<?= $script === 'index.php' ? 'active' : '' ?>"><?= h($hw['home']) ?></a>

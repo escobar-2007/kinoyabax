@@ -32,9 +32,17 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <?php if (!$movies): ?>
-    <div class="kb-section">
-        <p>Hələlik film əlavə olunmayıb. <?php if (is_admin($user)): ?><a href="/admin.php">Admin paneldən əlavə et</a>.<?php endif; ?></p>
-    </div>
+    <?php $w = [
+        'az' => ['Kino axşamı burada başlayır', 'Filmlər tezliklə əlavə olunacaq.', 'Qeydiyyatdan keç', 'Film əlavə et'],
+        'tr' => ['Sinema keyfi burada başlıyor', 'Filmler yakında eklenecek.', 'Kayıt ol', 'Film ekle'],
+        'en' => ['Movie night starts here', 'Films are coming soon.', 'Sign up', 'Add a movie'],
+    ][lang()]; ?>
+    <section class="kb-welcome">
+        <h1><?= h($w[0]) ?></h1>
+        <p><?= h($w[1]) ?></p>
+        <?php if (is_admin($user)): ?><a class="kb-btn kb-btn-lg" href="/admin-movie.php"><?= h($w[3]) ?></a>
+        <?php elseif (!$user): ?><a class="kb-btn kb-btn-lg" href="/register.php"><?= h($w[2]) ?></a><?php endif; ?>
+    </section>
 <?php endif; ?>
 
 <?php $rowIndex = 0; foreach (movie_categories() as $catKey => $catLabel): ?>
