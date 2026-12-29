@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 $id = input_str($_GET, 'id');
 $movie = movie_find($id);
 
-if ($movie === null) {
+if ($movie === null || !v2_profile_can_view(current_user(), $movie)) {
     header('Location: /movies.php');
     exit;
 }
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     } elseif ($action === 'watchlist') {
-        watchlist_toggle((string)$user['id'], $id);
+        v2_profile_watchlist_toggle((string)$user['id'], $id);
         header('Location: /movie.php?id=' . rawurlencode($id));
         exit;
     }
@@ -39,11 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $unlocked = user_has_unlocked($user, $id) || $price === 0;
 
-if ($unlocked && $user !== null) {
-    task_complete((string)$user['id'], 'watch_movie');
-}
-
-$inWatchlist = $user !== null && in_array($id, (array)($user['watchlist'] ?? []), true);
+$inWatchlist = $user !== null && in_array($id, v2_profile_watchlist($user), true);
 
 $pageTitle = localized($movie, 'title') . ' — ' . SITE_NAME;
 require __DIR__ . '/includes/header.php';
@@ -103,4 +99,15 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
+<?php if ($unlocked && !empty($movie['video_path'])): ?><script>document.querySelector('video')?.addEventListener('ended',()=>{const f=new FormData();f.append('csrf_token',<?= json_encode(csrf_token()) ?>);f.append('movie_id',<?= json_encode($id) ?>);fetch('/movie-complete.php',{method:'POST',body:f,credentials:'same-origin'}).catch(()=>{});});</script><?php endif; ?>
+<?php if ($unlocked && !empty($movie['video_path']) && $user !== null): ?>
+<script>
+document.querySelector('video')?.addEventListener('ended', () => {
+ const f = new FormData();
+ f.append('csrf_token', <?= json_encode(csrf_token()) ?>);
+ f.append('movie_id', <?= json_encode($id) ?>);
+ fetch('/movie-complete.php', {method:'POST', body:f, credentials:'same-origin'}).catch(()=>{});
+});
+</script>
+<?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

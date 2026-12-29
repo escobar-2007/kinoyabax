@@ -7,7 +7,7 @@ $user = current_user();
 $q = mb_strtolower(input_str($_GET, 'q'), 'UTF-8');
 $catFilter = input_str($_GET, 'cat');
 
-$movies = movie_all();
+$movies = array_values(array_filter(movie_all(), fn($m) => v2_profile_can_view($user, $m)));
 
 if ($q !== '') {
     $movies = array_values(array_filter($movies, function ($m) use ($q) {
