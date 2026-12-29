@@ -8,7 +8,7 @@ function category_label(string $key): string{$cat=movie_categories()[$key]??null
 function license_types(): array{return ['public-domain'=>['label'=>'İctimai sahə (public domain)','risky'=>false],'cc0'=>['label'=>'CC0','risky'=>false],'cc-by'=>['label'=>'CC BY','risky'=>false],'cc-by-sa'=>['label'=>'CC BY-SA','risky'=>false],'cc-by-nc'=>['label'=>'CC BY-NC (QEYRI-KOMMERSİYA)','risky'=>true],'permission'=>['label'=>'Müəllifdən yazılı icazə var','risky'=>false],'unknown'=>['label'=>'Naməlum / yoxlanmayıb','risky'=>true]];}
 function movie_all(): array{return array_values(array_filter(load_json(MOVIES_FILE,[]),'is_array'));}
 function movie_find(string $id): ?array{foreach(movie_all() as $m)if((string)($m['id']??'')===$id)return $m;return null;}
-function movie_by_category(string $cat): array{return array_values(array_filter(movie_all(),fn($m)=>(string)($m['category']??'')===$cat));}
+function movie_by_category(string $cat): array{return array_values(array_filter(movie_all(),fn($m)=>((string)($m['category']??'')===$cat||($cat==='4k'&&!empty($m['is_4k'])))));}
 function movie_save(array $entry): bool{return json_update(MOVIES_FILE,function(array $all)use($entry){foreach($all as $i=>$m)if((string)($m['id']??'')===(string)$entry['id']){$all[$i]=$entry;return $all;}$all[]=$entry;return $all;});}
 function render_movie_card(array $movie,?array $user): string{
  $id=(string)($movie['id']??'');$title=localized($movie,'title');$poster=(string)($movie['poster']??'');$price=(int)($movie['coin_price']??0);$locked=$price>0&&!user_has_unlocked($user,$id);
