@@ -219,3 +219,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 .kb-auth-box input,.kb-auth-box select{width:100%}
 .kb-narrow{max-width:650px}
 @media(max-width:600px){.kb-header-right{margin-left:auto}.kb-header-right .kb-pill{padding:7px 9px;font-size:11px}.kb-profile-avatar{width:94px;height:94px}.kb-profile-card{width:120px}.kb-referral-hero{padding:28px 20px}}
+
+.kb-episode-row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line)}.kb-episode-row:last-child{border-bottom:0}.kb-episode-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--panel2);font-weight:900;color:var(--cyan)}.kb-episode-row span:nth-child(2){display:flex;flex-direction:column;flex:1}.kb-episode-row small{color:var(--muted);font-size:12px}

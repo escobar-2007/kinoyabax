@@ -103,4 +103,5 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
+<?php if ($unlocked && !empty($movie['video_path'])): ?><script>document.querySelector('video')?.addEventListener('ended',()=>{const f=new FormData();f.append('csrf_token',<?= json_encode(csrf_token()) ?>);f.append('movie_id',<?= json_encode($id) ?>);fetch('/movie-complete.php',{method:'POST',body:f,credentials:'same-origin'}).catch(()=>{});});</script><?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

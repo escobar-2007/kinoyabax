@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/bootstrap.php';
 
 $movies = movie_all();
+$shows = series_all();
 $user = current_user();
 
 $featured = null;
@@ -60,4 +61,5 @@ require __DIR__ . '/includes/header.php';
     <?php $rowIndex++; if ($rowIndex % 2 === 0): $banner = render_random_banner(); if ($banner !== '') echo $banner; endif; ?>
 <?php endforeach; ?>
 
+<?php if ($shows): ?><section class="kb-row" id="series"><h2>Seriallar</h2><div class="kb-row-track"><?php foreach ($shows as $show): ?><a class="kb-card" href="/series.php?id=<?= h($show['id']) ?>"><?php if (!empty($show['poster'])): ?><img src="<?= h($show['poster']) ?>" alt="" loading="lazy"><?php else: ?><span class="kb-card-fallback">S</span><?php endif; ?><span class="kb-card-title"><?= h($show['title']) ?></span></a><?php endforeach; ?></div></section><?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

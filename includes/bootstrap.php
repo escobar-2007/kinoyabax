@@ -28,5 +28,6 @@ require_once __DIR__.'/auth.php';
 require_once __DIR__.'/coins.php';
 require_once __DIR__.'/v2.php';
 require_once __DIR__.'/movies.php';
+require_once __DIR__.'/series.php';
 require_once __DIR__.'/banners.php';
 require_once __DIR__.'/icons.php';
