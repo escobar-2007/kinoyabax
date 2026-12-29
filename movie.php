@@ -39,10 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $unlocked = user_has_unlocked($user, $id) || $price === 0;
 
-if ($unlocked && $user !== null) {
-    task_complete((string)$user['id'], 'watch_movie');
-}
-
 $inWatchlist = $user !== null && in_array($id, (array)($user['watchlist'] ?? []), true);
 
 $pageTitle = localized($movie, 'title') . ' — ' . SITE_NAME;
@@ -104,4 +100,14 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <?php if ($unlocked && !empty($movie['video_path'])): ?><script>document.querySelector('video')?.addEventListener('ended',()=>{const f=new FormData();f.append('csrf_token',<?= json_encode(csrf_token()) ?>);f.append('movie_id',<?= json_encode($id) ?>);fetch('/movie-complete.php',{method:'POST',body:f,credentials:'same-origin'}).catch(()=>{});});</script><?php endif; ?>
+<?php if ($unlocked && !empty($movie['video_path']) && $user !== null): ?>
+<script>
+document.querySelector('video')?.addEventListener('ended', () => {
+ const f = new FormData();
+ f.append('csrf_token', <?= json_encode(csrf_token()) ?>);
+ f.append('movie_id', <?= json_encode($id) ?>);
+ fetch('/movie-complete.php', {method:'POST', body:f, credentials:'same-origin'}).catch(()=>{});
+});
+</script>
+<?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

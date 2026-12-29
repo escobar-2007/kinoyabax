@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/includes/bootstrap.php';
 if(current_user()!==null){header('Location: /profiles.php');exit;}
-$ref=input_str($_GET,'ref',input_str($_POST,'referral_code'));
+$ref=input_str($_GET,'ref',input_str($_GET,'promo',input_str($_POST,'referral_code')));
 $errors=[
 'invalid_username'=>'İstifadəçi adı 3-30 simvol olmalıdır.',
 'invalid_password'=>'Şifrə ən azı 8 simvol olmalıdır.',
@@ -14,7 +14,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!csrf_verify())$error='Təhlükəsizlik yoxlaması uğursuz oldu.';
  else {
   [$ok,$code]=register_user(input_str($_POST,'username'),(string)($_POST['password']??''),input_str($_POST,'referral_code'));
-  if($ok){header('Location: /profiles.php');exit;}
+  if($ok){v2_redeem_promo($code,input_str($_POST,'referral_code'));header('Location: /profiles.php');exit;}
   $error=$errors[$code]??$code;
  }
 }
