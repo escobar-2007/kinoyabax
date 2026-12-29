@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/includes/bootstrap.php';$user=require_login('/index.php');$s=series_find(input_str($_GET,'series'));$episodeId=input_str($_GET,'episode');$ep=null;$seasonNo=1;if($s)foreach((array)($s['seasons']??[]) as $sn=>$season)foreach((array)($season['episodes']??[]) as $e)if((string)$e['id']===$episodeId){$ep=$e;$seasonNo=(int)$sn;break 2;}if(!$s||!$ep){header('Location: /index.php');exit;}
+require_once __DIR__.'/includes/bootstrap.php';$user=require_login('/index.php');$s=series_find(input_str($_GET,'series'));if($s&&!v2_profile_can_view(current_user(),$s))$s=null;$episodeId=input_str($_GET,'episode');$ep=null;$seasonNo=1;if($s)foreach((array)($s['seasons']??[]) as $sn=>$season)foreach((array)($season['episodes']??[]) as $e)if((string)$e['id']===$episodeId){$ep=$e;$seasonNo=(int)$sn;break 2;}if(!$s||!$ep){header('Location: /index.php');exit;}
 $pageTitle=$s['title'].' · '.$ep['title'].' — '.SITE_NAME;require __DIR__.'/includes/header.php';
 ?>
 <section class="kb-section kb-movie-page"><div class="kb-auth-kicker"><?=h($s['title'])?> · <?= $seasonNo?>-ci mövsüm · <?= (int)$ep['number']?>-ci bölüm</div><h1><?=h($ep['title'])?></h1><div class="kb-player"><video controls playsinline preload="metadata" poster="<?=h($s['poster']??'')?>"><source src="<?=h($ep['video_url'])?>"></video></div><p><?=h($ep['description']??'')?></p><p class="kb-hint">Bölümün sonuna çatdıqda izləmə tapşırığı avtomatik qeydə alınır.</p><a class="kb-btn kb-btn-outline" href="/series.php?id=<?=h($s['id'])?>">← Bütün bölümlər</a></section>

@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/bootstrap.php';
 
-$movies = movie_all();
-$shows = series_all();
+$movies = array_values(array_filter(movie_all(), fn($m) => v2_profile_can_view($user, $m)));
+$shows = array_values(array_filter(series_all(), fn($s) => v2_profile_can_view($user, $s)));
 $user = current_user();
 
 $featured = null;
